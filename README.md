@@ -270,3 +270,23 @@ Released under the **MIT License**.
 ## Interactive decision replay
 
 Explore [the dashboard](https://chrisha-tech.github.io/replay/?project=ae-watch-uk) or reproduce the [scenario benchmark and error analysis](replay/README.md). The bundled replay uses synthetic scenarios.
+
+## Data source and retrieval
+
+Read this section before quoting any metric in this README. Two different things are combined here:
+
+- Live at run time (v2 pipeline): `src/ingestion/live_nhs_connectors.py` queries the Open-Meteo forecast API (`https://api.open-meteo.com/v1/forecast`) for 10 trust locations and the UKHSA Data Dashboard API for England influenza and RSV hospital admission rates, with bounded retries and timeouts. The v1 loader in `src/ae_watch/ingestion/nhs_ae_loader.py` downloads NHS England monthly A&E CSV files from a hard-coded list of `england.nhs.uk` URLs; those URLs go stale as new months are published and must be updated by hand.
+- Generated, not observed: the trust-level panel built by `_build_calibrated_trust_panel` is simulated. Attendances, four-hour compliance, breach rates, bed occupancy, trolley waits and identifiers are drawn from hard-coded per-trust baselines with a seeded random generator (`default_rng(42)`), perturbed by the live weather and UKHSA values. They are not NHS SitRep observations. The same applies to the bundled decision replay, which uses synthetic scenarios. Metrics computed on this panel, including the sliced report in `docs/ERROR_ANALYSIS_REPORT.md`, demonstrate the pipeline and evaluation code; they are not measured performance against real trust outcomes.
+- Retrieval time is the moment you run the pipeline; no retrieval timestamp is stored with the generated panel beyond the observation dates it constructs, so record the run date yourself if you share outputs.
+
+## Error handling
+
+- Live connectors retry with tenacity backoff and explicit timeouts. If UKHSA fails, the pipeline continues with fixed fallback rates and marks the feed `LIVE_NHS_FEED_PARTIAL`; if the live fetch fails entirely, or `--no-live` is passed, it uses fixed weather and rate baselines and marks rows `LIVE_NHS_FEED_DEGRADED`, so degraded output is labelled in the data rather than hidden.
+- Ingestion validates rows against a Pandera schema, pseudonymises identifiers with HMAC-SHA256, writes clean rows to DuckDB and routes violating rows to a Parquet dead-letter quarantine instead of dropping them silently.
+- The FastAPI layer returns structured errors for validation and HTTP failures and a clean 503 for unhandled exceptions, without leaking stack traces. Agent and dashboard code fall back to deterministic synthesis or spatial estimates when model or graph calls fail, and log the fallback.
+
+## Error analysis and limitations
+
+- `docs/ERROR_ANALYSIS_REPORT.md` slices error by operational regime and trust. Even on generated data, coverage is uneven: for example the report shows one trust slice at 57.1 percent coverage for a nominal 90 percent interval and Monday-peak trolley-wait coverage at 80.0 percent, so intervals should not be treated as uniformly calibrated.
+- Because the panel is simulated from baselines, apparent accuracy partly reflects how predictable the simulation rules are. Real evaluation needs observed trust-level outcomes joined after the forecast date, which this repository does not contain.
+- This is a research and demonstration system, not a clinical or operational tool. Do not use its forecasts for staffing, escalation or patient-flow decisions. Coverage is not measured; CI runs ruff, dbt parse, the `--no-live` pipeline smoke run and the pytest suite against containerised Postgres and Neo4j.
