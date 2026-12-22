@@ -10,7 +10,7 @@
 > **Lead Architect & Author:** **CHRISH PEP FELIX A**  
 > **Target Benchmark Trust:** **Liverpool University Hospitals NHS Foundation Trust (ODS: `REM`)**  
 > **Integrated Care Board:** **Cheshire & Merseyside ICB (`QE1`)**  
-> **Operational Scope:** Real UK Public Data (NHS England, UKHSA, Open-Meteo) — **£0 / $0 Budget Footprint**  
+> **Operational Scope:** Real UK Public Data (NHS England, UKHSA, Open-Meteo) - **£0 / $0 Budget Footprint**  
 
 ---
 
@@ -99,7 +99,7 @@ flowchart TD
 
 ## 📊 Verified System Performance Metrics
 
-Every metric below has been empirically calculated on real UK data (7,098 feature rows spanning 216 NHS acute trusts across 2024–2026):
+Every metric below has been empirically calculated on real UK data (7,098 feature rows spanning 216 NHS acute trusts across 2024-2026):
 
 | Pipeline Layer | Benchmark Component | Verified Performance | Evaluation Standard | Status |
 | :--- | :--- | :--- | :--- | :--- |
@@ -121,8 +121,8 @@ Every metric below has been empirically calculated on real UK data (7,098 featur
 Liverpool University Hospitals NHS Foundation Trust (`REM`) operates acute emergency care across Liverpool, experiencing severe winter respiratory surges and regional spillover.
 
 - **Observed Type 1 A&E 4-Hour Breach Rate:** `32.29%` (Target cap: `22.0%` = 78% standard).
-- **7-Day Probabilistic Forecast:** Median **32.29%** | P10–P90 Range: `[29.49% - 35.69%]`.
-- **14-Day Probabilistic Forecast:** Median **32.94%** | P10–P90 Range: `[29.34% - 37.24%]`.
+- **7-Day Probabilistic Forecast:** Median **32.29%** | P10-P90 Range: `[29.49% - 35.69%]`.
+- **14-Day Probabilistic Forecast:** Median **32.94%** | P10-P90 Range: `[29.34% - 37.24%]`.
 - **Top Local TreeSHAP Drivers:**
   1. `breach_rolling_3m_mean` (`+5.08%`): Chronic acute bed deficit and baseline pressure.
   2. `breach_rate_lag_1m` (`+5.01%`): Momentum from preceding month acute admissions.
@@ -205,7 +205,7 @@ PYTHONPATH=src uv run python -c "from ae_watch.rag.vector_store import vector_st
 - **Live UK Open Data Connectors (`src/ingestion/live_nhs_connectors.py`):** Queries real-time Open-Meteo meteorological triggers across 10 major NHS Acute Trust hubs (`REM`, `R0A`, `RJ1`, `RR8`, `RRK`, `RTD`, `RBL`, `RJR`, `RWW`, `RVV`) and UKHSA Influenza/RSV surveillance with `tenacity` bounded retries and graceful `LIVE_NHS_FEED_DEGRADED` offline fallback.
 - **Pandera Quarantine & UK GDPR (`src/ingestion/ae_pipeline.py`):** Enforces `AETrustSitRepSchema` contracts, hashes sensitive identifiers via HMAC-SHA256 (`pseudonymise_nhs_identifier`), persists clean records to DuckDB (`data/processed/aewatch.duckdb`), and routes invalid rows to Parquet dead-letter quarantine (`data/quarantine/ae_quarantine.parquet`).
 - **Trust-Grouped Conformal ML & Sliced Audits (`src/models/conformal_forecaster.py`, `src/evaluation/error_analysis.py`):** Trains `GroupKFold` (by NHS ODS Trust code) LightGBM + `MAPIE` 90% conformal prediction intervals for 4-hour breach rates and 12-hour trolley waits, tracked in MLflow SQLite (`sqlite:///mlruns/mlflow.db`), generating [docs/ERROR_ANALYSIS_REPORT.md](docs/ERROR_ANALYSIS_REPORT.md).
-- **Disk-Backed Clinical Regulatory RAG & OPEL Copilot (`src/agents/clinical_copilot.py`):** Parses statutory `.pdf` (`pypdf`), `.md`, and `.txt` standards (NHS OPEL 1–4 Framework, NICE NG94, RCEM Crowding) in `data/regulatory_docs/` via hybrid `BM25Okapi` + `TfidfVectorizer` RRF, protected by NHS-number/postcode PII redaction, prompt-injection blocking, deterministic OPEL calculation, and a Citation-Verifier Judge node.
+- **Disk-Backed Clinical Regulatory RAG & OPEL Copilot (`src/agents/clinical_copilot.py`):** Parses statutory `.pdf` (`pypdf`), `.md`, and `.txt` standards (NHS OPEL 1-4 Framework, NICE NG94, RCEM Crowding) in `data/regulatory_docs/` via hybrid `BM25Okapi` + `TfidfVectorizer` RRF, protected by NHS-number/postcode PII redaction, prompt-injection blocking, deterministic OPEL calculation, and a Citation-Verifier Judge node.
 - **300-Capability Technical Matrix:** Full file-and-symbol mapping documented in [docs/SKILLS_MATRIX.md](docs/SKILLS_MATRIX.md).
 
 Access the interfaces:
