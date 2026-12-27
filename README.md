@@ -10,19 +10,26 @@
 > **Lead Architect & Author:** **CHRISH PEP FELIX A**  
 > **Target Benchmark Trust:** **Liverpool University Hospitals NHS Foundation Trust (ODS: `REM`)**  
 > **Integrated Care Board:** **Cheshire & Merseyside ICB (`QE1`)**  
-> **Operational Scope:** Real UK Public Data (NHS England, UKHSA, Open-Meteo) - **£0 / $0 Budget Footprint**  
+> **Data:** v1 uses real monthly A&E files from NHS England. **The v2 trust panel is simulated.**  
+
+> **Read this before quoting a number.**
+> - **v1 (metrics table below):** trained on 7,098 monthly rows from published NHS England files, with UKHSA and Open-Meteo data.
+> - **v2 (conformal model, dashboard, error report):** daily trust values are generated from fixed baselines with a random seed, then adjusted by live weather and UKHSA feeds. They are not NHS observations.
+> - **Forecast horizon:** the source is monthly, so the fields named `7d` and `14d` predict the next month and the month after, not 7 or 14 days.
+> - **Cause and effect:** the cold-alert estimate is an observational association from one model. It has not been validated.
+> - This is a portfolio project. It is not used by, or affiliated with, the NHS or any trust.
 
 ---
 
 ## 🌟 Executive Overview
 
-**AE-Watch UK** is an enterprise-grade clinical operations and causal intelligence platform engineered to predict, mitigate, and explain winter emergency department pressures across the English National Health Service (NHS). 
+**AE-Watch UK** is a portfolio project that forecasts and explains winter emergency department pressure across NHS trusts in England.
 
 Traditional hospital early-warning systems rely on retrospective bed-occupancy indicators that signal distress only after ambulances have begun queuing outside emergency departments. **AE-Watch UK** inverts this paradigm by combining:
-1. **Multi-Horizon Probabilistic Forecasting:** Quantile GBDT (LightGBM) and PyTorch Temporal Fusion Transformers (TFT) delivering P10/P50/P90 prediction intervals for 7-day and 14-day Type 1 A&E 4-hour breach rates.
-2. **Quasi-Experimental Causal Inference:** A DoWhy Difference-in-Differences (DiD) econometric framework quantifying the true causal impact of UKHSA Cold Health Alerts (+2.058 pp breach rate increase).
+1. **Multi-Horizon Probabilistic Forecasting:** Quantile GBDT (LightGBM) and PyTorch Temporal Fusion Transformers (TFT) delivering P10/P50/P90 prediction intervals for next-month and month-after Type 1 A&E 4-hour breach rates.
+2. **Quasi-Experimental Causal Inference:** A DoWhy Difference-in-Differences (DiD) estimate of how breach rates differ with UKHSA Cold Health Alerts (+2.058 pp).
 3. **Graph-Augmented Clinical Operations:** A Neo4j Community knowledge graph mapping spatial spillover across 25 km catchment networks alongside NHS OPEL escalation frameworks.
-4. **Hybrid RAG & LangGraph AI Copilot:** Dense cosine pgvector search (3072-dim `gemini-embedding-2`) fused with BM25 full-text keyword search and cross-encoder reranking, guarded by 100% PII scrubbers and adversarial prompt injection filters.
+4. **Hybrid RAG & LangGraph AI Copilot:** Dense cosine pgvector search (3072-dim `gemini-embedding-2`) fused with BM25 full-text keyword search and cross-encoder reranking, with PII scrubbing and prompt injection filters.
 5. **Full-Stack Delivery:** Production FastAPI gateway, interactive Streamlit/Plotly command centre, modular Terraform AWS IaC, and automated GitHub Actions CI/CD.
 
 ---
@@ -97,21 +104,21 @@ flowchart TD
 
 ---
 
-## 📊 Verified System Performance Metrics
+## 📊 v1 Performance Metrics
 
-Every metric below has been empirically calculated on real UK data (7,098 feature rows spanning 216 NHS acute trusts across 2024-2026):
+The forecasting, surge and cold-alert rows were calculated on real monthly UK data (7,098 rows, 216 NHS trusts, 2024-2026). The retrieval, privacy and prompt-injection rows are small test sets written for this project, so 100% there means every test case passed, not that the system is perfect:
 
 | Pipeline Layer | Benchmark Component | Verified Performance | Evaluation Standard | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Forecasting** | **LightGBM Quantile Regressor** | **2.03% MAE** \| **2.64% RMSE** | Expanding-Window Temporal CV (5 Folds) | **Production Champion** |
+| **Forecasting** | **LightGBM Quantile Regressor** | **2.03% MAE** \| **2.64% RMSE** | Expanding-Window Temporal CV (5 Folds) | Best model |
 | **Forecasting** | **PyTorch TFT (Deep Learning)** | **3.67% MAE** \| **4.52% RMSE** | Apple Silicon MPS + CPU Fallback | Validated Baseline |
-| **Quantiles** | **80% Prediction Interval Coverage** | **81.4% Empirical Coverage** | Pinball Loss Minimization ($P10 \le P50 \le P90$) | **Target Exceeded** |
-| **Surge Detection**| **XGBoost Classifier (Breach $\ge 30\%$)**| **0.9678 ROC-AUC** | Out-of-fold temporal cross-validation | **High Precision** |
-| **Causal Inference**| **DoWhy Difference-in-Differences** | **+2.058 pp Causal Shock** | $p = 0.00003$, 95% CI: $[1.094, 3.023]$ | **Statistically Significant**|
+| **Quantiles** | **80% Prediction Interval Coverage** | **81.4% Empirical Coverage** | Pinball Loss Minimization ($P10 \le P50 \le P90$) | Above 80% |
+| **Surge Detection**| **XGBoost Classifier (Breach $\ge 30\%$)**| **0.9678 ROC-AUC** | Out-of-fold temporal cross-validation | Cross-validated |
+| **Causal Inference**| **DoWhy Difference-in-Differences** | **+2.058 pp** | $p = 0.00003$, 95% CI: $[1.094, 3.023]$ | Observational |
 | **Causal Robustness**| **Placebo Treatment Permutation** | **$\Delta = -0.012$ pp ($p = 0.88$)** | Synthetic counterfactual permutation | Null Hypothesis Upheld |
-| **RAG Retrieval** | **Hybrid RRF + Cross-Encoder Reranker**| **100.0% Top-3 Hit Rate** | NHS UEC Official Standards Benchmark | **Perfect Recall** |
-| **AI Safety** | **NHS Number / Postcode PII Scrubbing**| **100.0% Redaction Recall** | Regex + NER Boundary Guardrail | **Zero PII Leakage** |
-| **AI Defense** | **Adversarial Prompt Injection Defense**| **100.0% Refusal Accuracy** | Exfiltration / Jailbreak Test Cases | **100% Defense** |
+| **RAG Retrieval** | **Hybrid RRF + Cross-Encoder Reranker**| **100.0% Top-3 Hit Rate** | NHS UEC Official Standards Benchmark | Small test set |
+| **AI Safety** | **NHS Number / Postcode PII Scrubbing**| **100.0% Redaction Recall** | Regex + NER Boundary Guardrail | Small test set |
+| **AI Defense** | **Adversarial Prompt Injection Defense**| **100.0% Refusal Accuracy** | Exfiltration / Jailbreak Test Cases | Small test set |
 | **Test Suite** | **End-to-End Pytest Verification** | **62 / 62 Tests Passed (100%)** | Full System Integration & Contract Tests | **ALL PASS** |
 
 ---
@@ -121,8 +128,8 @@ Every metric below has been empirically calculated on real UK data (7,098 featur
 Liverpool University Hospitals NHS Foundation Trust (`REM`) operates acute emergency care across Liverpool, experiencing severe winter respiratory surges and regional spillover.
 
 - **Observed Type 1 A&E 4-Hour Breach Rate:** `32.29%` (Target cap: `22.0%` = 78% standard).
-- **7-Day Probabilistic Forecast:** Median **32.29%** | P10-P90 Range: `[29.49% - 35.69%]`.
-- **14-Day Probabilistic Forecast:** Median **32.94%** | P10-P90 Range: `[29.34% - 37.24%]`.
+- **Next-Month Forecast:** Median **32.29%** | P10-P90 Range: `[29.49% - 35.69%]`.
+- **Month-After Forecast:** Median **32.94%** | P10-P90 Range: `[29.34% - 37.24%]`.
 - **Top Local TreeSHAP Drivers:**
   1. `breach_rolling_3m_mean` (`+5.08%`): Chronic acute bed deficit and baseline pressure.
   2. `breach_rate_lag_1m` (`+5.01%`): Momentum from preceding month acute admissions.
@@ -200,7 +207,7 @@ PYTHONPATH=src uv run python -c "from ae_watch.rag.vector_store import vector_st
 
 ---
 
-## 🧠 v2 Production Upgrades & Governance Highlights
+## 🧠 v2 Upgrades (simulated trust panel)
 
 - **Live UK Open Data Connectors (`src/ingestion/live_nhs_connectors.py`):** Queries real-time Open-Meteo meteorological triggers across 10 major NHS Acute Trust hubs (`REM`, `R0A`, `RJ1`, `RR8`, `RRK`, `RTD`, `RBL`, `RJR`, `RWW`, `RVV`) and UKHSA Influenza/RSV surveillance with `tenacity` bounded retries and graceful `LIVE_NHS_FEED_DEGRADED` offline fallback.
 - **Pandera Quarantine & UK GDPR (`src/ingestion/ae_pipeline.py`):** Enforces `AETrustSitRepSchema` contracts, hashes sensitive identifiers via HMAC-SHA256 (`pseudonymise_nhs_identifier`), persists clean records to DuckDB (`data/processed/aewatch.duckdb`), and routes invalid rows to Parquet dead-letter quarantine (`data/quarantine/ae_quarantine.parquet`).
@@ -222,7 +229,7 @@ All endpoints enforce Pydantic v2 data contracts, correlation ID tracing (`X-Cor
 
 ### Endpoints
 - `GET /health`: Health and readiness probe verifying PostgreSQL, Neo4j, and MLflow artifact availability.
-- `GET /api/v1/trusts/{ods_code}/forecast`: Multi-horizon P10/P50/P90 7d and 14d breach forecasts, TreeSHAP feature drivers, and 25 km catchment peer metrics.
+- `GET /api/v1/trusts/{ods_code}/forecast`: P10/P50/P90 breach forecasts for the next two months, TreeSHAP feature drivers, and 25 km catchment peer metrics.
 - `POST /api/v1/simulate/what-if`: Winter surge what-if causal simulator injecting DoWhy DiD cold alert treatment effects (+2.058 pp) alongside SDEC and Virtual Ward mitigations.
 - `POST /api/v1/agent/query`: Clinical-Ops AI Copilot powered by LangGraph, pgvector hybrid search, and automated PII guardrails.
 
@@ -231,7 +238,7 @@ All endpoints enforce Pydantic v2 data contracts, correlation ID tracing (`X-Cor
 ## ☁️ Infrastructure as Code (Terraform) & CI/CD
 
 ### Terraform AWS IaC (`infra/terraform/`)
-Modular HCL configurations provisioning an NHS-compliant cloud footprint in London (`eu-west-2`):
+Modular HCL configurations for a cloud footprint in London (`eu-west-2`). It has not been deployed or assessed against NHS standards:
 - `modules/networking`: Multi-AZ VPC, public/private subnets, internet & NAT gateways.
 - `modules/database`: Managed AWS RDS PostgreSQL 16 with `pgvector` and `pg_stat_statements` parameter groups.
 - `modules/compute`: ECS Fargate cluster, task definitions, Application Load Balancer (ALB), and target groups.
