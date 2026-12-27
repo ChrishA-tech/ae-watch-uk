@@ -119,7 +119,7 @@ The forecasting, surge and cold-alert rows were calculated on real monthly UK da
 | **RAG Retrieval** | **Hybrid RRF + Cross-Encoder Reranker**| **100.0% Top-3 Hit Rate** | NHS UEC Official Standards Benchmark | Small test set |
 | **AI Safety** | **NHS Number / Postcode PII Scrubbing**| **100.0% Redaction Recall** | Regex + NER Boundary Guardrail | Small test set |
 | **AI Defense** | **Adversarial Prompt Injection Defense**| **100.0% Refusal Accuracy** | Exfiltration / Jailbreak Test Cases | Small test set |
-| **Test Suite** | **End-to-End Pytest Verification** | **62 / 62 Tests Passed (100%)** | Full System Integration & Contract Tests | **ALL PASS** |
+| **Test Suite** | **End-to-End Pytest Verification** | **69 pytest + 5 replay tests passed** | Full System Integration & Contract Tests | **ALL PASS** |
 
 ---
 
