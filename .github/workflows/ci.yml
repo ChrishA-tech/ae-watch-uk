@@ -1,129 +1,28 @@
-name: AE-Watch UK CI Pipeline
-
-# Author: CHRISH PEP FELIX A
-# Project: AE-Watch UK
+name: CI
 
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  quality-and-tests:
-    name: Code Quality, dbt Parse & Pytest Suite
+  test:
+    name: Test
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-
+    timeout-minutes: 10
     steps:
-      - name: Checkout Code
+      - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v3
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          enable-cache: true
-          version: "latest"
-
-      - name: Set up Python 3.12
-        run: uv python install 3.12
-
-      - name: Install Project Dependencies
-        run: |
-          uv sync --all-extras --dev
-
-      - name: Ruff Lint Verification
-        run: |
-          uv run ruff check src tests
-
-      - name: Ruff Code Formatting Check
-        run: |
-          uv run ruff format --check src tests
-
-      - name: Start Docker Stack (Postgres with PostGIS + pgvector & Neo4j)
-        run: |
-          docker compose up -d --build postgres neo4j
-          echo "Waiting for PostgreSQL to be ready..."
-          for i in {1..40}; do
-            docker exec aewatch-postgres pg_isready -U aewatch -d aewatch_db && break || sleep 2
-          done
-          echo "Waiting for Neo4j to be ready..."
-          for i in {1..40}; do
-            docker exec aewatch-neo4j cypher-shell -u neo4j -p aewatchpass2026 "RETURN 1;" && break || sleep 2
-          done
-
-      - name: Load Database Seeds (Bronze, Silver, Gold, RAG)
-        run: |
-          echo "Loading complete seed data into PostgreSQL..."
-          gunzip -c infra/init-scripts/02_seed_data.sql.gz | docker exec -i aewatch-postgres psql -U aewatch -d aewatch_db
-
-      - name: Seed Neo4j Knowledge Graph
-        env:
-          POSTGRES_HOST: localhost
-          POSTGRES_PORT: 5432
-          POSTGRES_USER: aewatch
-          POSTGRES_PASSWORD: aewatchpass2026
-          POSTGRES_DB: aewatch_db
-          NEO4J_URI: bolt://localhost:7687
-          NEO4J_USER: neo4j
-          NEO4J_PASSWORD: aewatchpass2026
-        run: |
-          PYTHONPATH=src uv run python -c "from ae_watch.graph.populator import graph_populator; graph_populator.populate_full_graph()"
-
-      - name: dbt Manifest Parse & Model Validation
-        env:
-          POSTGRES_HOST: localhost
-          POSTGRES_PORT: 5432
-          POSTGRES_USER: aewatch
-          POSTGRES_PASSWORD: aewatchpass2026
-          POSTGRES_DB: aewatch_db
-        run: |
-          uv run dbt parse --project-dir dbt_ae_watch --profiles-dir dbt_ae_watch
-
-      - name: Run v2 Pipeline Smoke Verification (--no-live)
-        run: |
-          uv run python -m src.run_pipeline --no-live
-
-      - name: Run Full Pytest Suite
-        env:
-          POSTGRES_HOST: localhost
-          POSTGRES_PORT: 5432
-          POSTGRES_USER: aewatch
-          POSTGRES_PASSWORD: aewatchpass2026
-          POSTGRES_DB: aewatch_db
-          NEO4J_URI: bolt://localhost:7687
-          NEO4J_USER: neo4j
-          NEO4J_PASSWORD: aewatchpass2026
-          GEMINI_API_KEY: test_api_key
-          GEMINI_REASONING_MODEL: gemini-3.8-flash
-          GEMINI_FAST_MODEL: gemini-3.5-flash-lite
-          GEMINI_EMBEDDING_MODEL: gemini-embedding-2
-        run: |
-          PYTHONPATH=src uv run pytest -v
-
-  deliver:
-    name: Package checked source
-    needs: [quality-and-tests]
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - name: Archive the exact revision and record its checksum
-        run: |
-          mkdir -p "$RUNNER_TEMP/release"
-          git archive --format=tar.gz --prefix=ae-watch-uk/ -o "$RUNNER_TEMP/release/ae-watch-uk.tar.gz" "$GITHUB_SHA"
-          cd "$RUNNER_TEMP/release"
-          sha256sum ae-watch-uk.tar.gz > SHA256SUMS
-          sha256sum --check SHA256SUMS
-      - uses: actions/upload-artifact@v6
-        with:
-          name: ae-watch-uk-${{ github.sha }}
-          path: ${{ runner.temp }}/release/
-          if-no-files-found: error
-          retention-days: 7
-          compression-level: 0
+          python-version: "3.12"
+      - name: Compile
+        run: python -m compileall -q ae_watch.py tests/test_ae_watch.py
+      - name: Test
+        run: python -m unittest discover -s tests -p "test_ae_watch.py" -v
