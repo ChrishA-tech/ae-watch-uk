@@ -23,6 +23,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile
-        run: python -m compileall -q ae_watch.py tests/test_ae_watch.py
+        run: python -m compileall -q ae_watch.py tests
       - name: Test
-        run: python -m unittest discover -s tests -p "test_ae_watch.py" -v
+        run: python -m unittest discover -s tests -v
