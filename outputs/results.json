@@ -1,0 +1,1346 @@
+{
+  "project": "ae-watch-uk",
+  "source": {
+    "publisher": "NHS England",
+    "dataset": "A&E Attendances and Emergency Admissions, monthly, provider level",
+    "licence": "Open Government Licence v3.0",
+    "statistics_pages": [
+      "https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/ae-attendances-and-emergency-admissions-2026-27/",
+      "https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/ae-attendances-and-emergency-admissions-2025-26/",
+      "https://www.england.nhs.uk/statistics/statistical-work-areas/ae-waiting-times-and-activity/ae-attendances-and-emergency-admissions-2024-25/"
+    ],
+    "csv_files_used": 32,
+    "retrieved_at_utc": "2026-12-28T10:51:49Z",
+    "data_vintage_latest_month": "2026-11",
+    "series_first_month": "2024-04",
+    "series_last_month": "2026-11",
+    "scope": "England only. Public aggregate provider counts only. No patient level data. No internal NHS data.",
+    "definitions": {
+      "attendances": "Type 1, Type 2 and Other departments, including booked appointments, summed over providers. The published TOTAL row is used only for reconciliation.",
+      "within_4h_percent": "100 x (1 - attendances over 4 hours / attendances), same department mix in numerator and denominator.",
+      "type1": "Type 1 attendances including Type 1 booked appointments.",
+      "waited_12_plus_h": "Patients who waited 12 or more hours from decision to admit to admission, as published."
+    }
+  },
+  "latest_month": {
+    "month": "2026-11",
+    "providers": 191,
+    "attendances_all_types_incl_booked": 2470936,
+    "over_4h_all_types_incl_booked": 667153,
+    "within_4h_percent_all_types": 73.0,
+    "attendances_type1_incl_booked": 1540536,
+    "within_4h_percent_type1": 59.07,
+    "waited_4_to_12h_from_decision_to_admit": 82064,
+    "waited_12_plus_h_from_decision_to_admit": 62535,
+    "emergency_admissions_total": 545583,
+    "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/November-2026-CSV-Y76asW.csv"
+  },
+  "change_vs_previous_month": {
+    "attendances": {
+      "absolute": -30063,
+      "percent": -1.2
+    },
+    "within_4h_percent_points": -0.97,
+    "waited_12_plus_h": {
+      "absolute": 4695,
+      "percent": 8.12
+    }
+  },
+  "change_vs_same_month_last_year": {
+    "attendances": {
+      "absolute": 123890,
+      "percent": 5.28
+    },
+    "within_4h_percent_points": -1.22,
+    "waited_12_plus_h": {
+      "absolute": 11887,
+      "percent": 23.47
+    }
+  },
+  "latest_month_detail": {
+    "month": "2026-11",
+    "regions": [
+      {
+        "region": "NHS ENGLAND EAST OF ENGLAND",
+        "providers": 16,
+        "attendances": 251008,
+        "within_4h_percent": 71.82
+      },
+      {
+        "region": "NHS ENGLAND LONDON",
+        "providers": 24,
+        "attendances": 446320,
+        "within_4h_percent": 75.54
+      },
+      {
+        "region": "NHS ENGLAND MIDLANDS",
+        "providers": 38,
+        "attendances": 451119,
+        "within_4h_percent": 71.57
+      },
+      {
+        "region": "NHS ENGLAND NORTH EAST AND YORKSHIRE",
+        "providers": 30,
+        "attendances": 382276,
+        "within_4h_percent": 74.42
+      },
+      {
+        "region": "NHS ENGLAND NORTH WEST",
+        "providers": 27,
+        "attendances": 350891,
+        "within_4h_percent": 71.56
+      },
+      {
+        "region": "NHS ENGLAND SOUTH EAST",
+        "providers": 34,
+        "attendances": 377052,
+        "within_4h_percent": 74.08
+      },
+      {
+        "region": "NHS ENGLAND SOUTH WEST",
+        "providers": 22,
+        "attendances": 212270,
+        "within_4h_percent": 69.99
+      }
+    ],
+    "trusts_with_at_least_5000_type1_attendances": 117,
+    "trust_type1_within_4h_percent_median": 58.21,
+    "trusts_meeting_95_percent_type1": 0,
+    "lowest_5_trusts_type1": [
+      {
+        "org_code": "RVW",
+        "org_name": "NORTH TEES AND HARTLEPOOL NHS FOUNDATION TRUST",
+        "region": "NHS ENGLAND NORTH EAST AND YORKSHIRE",
+        "type1_attendances_incl_booked": 5550,
+        "within_4h_percent_type1": 36.09,
+        "waited_12_plus_h": 107
+      },
+      {
+        "org_code": "RAX",
+        "org_name": "KINGSTON AND RICHMOND NHS FOUNDATION TRUST",
+        "region": "NHS ENGLAND LONDON",
+        "type1_attendances_incl_booked": 8169,
+        "within_4h_percent_type1": 38.55,
+        "waited_12_plus_h": 608
+      },
+      {
+        "org_code": "RK9",
+        "org_name": "UNIVERSITY HOSPITALS PLYMOUTH NHS TRUST",
+        "region": "NHS ENGLAND SOUTH WEST",
+        "type1_attendances_incl_booked": 8964,
+        "within_4h_percent_type1": 40.77,
+        "waited_12_plus_h": 534
+      },
+      {
+        "org_code": "RN5",
+        "org_name": "HAMPSHIRE HOSPITALS NHS FOUNDATION TRUST",
+        "region": "NHS ENGLAND SOUTH EAST",
+        "type1_attendances_incl_booked": 10801,
+        "within_4h_percent_type1": 41.89,
+        "waited_12_plus_h": 55
+      },
+      {
+        "org_code": "RJ2",
+        "org_name": "LEWISHAM AND GREENWICH NHS TRUST",
+        "region": "NHS ENGLAND LONDON",
+        "type1_attendances_incl_booked": 17748,
+        "within_4h_percent_type1": 42.8,
+        "waited_12_plus_h": 997
+      }
+    ],
+    "highest_5_trusts_type1": [
+      {
+        "org_code": "RCU",
+        "org_name": "SHEFFIELD CHILDREN'S NHS FOUNDATION TRUST",
+        "region": "NHS ENGLAND NORTH EAST AND YORKSHIRE",
+        "type1_attendances_incl_booked": 5652,
+        "within_4h_percent_type1": 86.08,
+        "waited_12_plus_h": 2
+      },
+      {
+        "org_code": "RWY",
+        "org_name": "CALDERDALE AND HUDDERSFIELD NHS FOUNDATION TRUST",
+        "region": "NHS ENGLAND NORTH EAST AND YORKSHIRE",
+        "type1_attendances_incl_booked": 16675,
+        "within_4h_percent_type1": 80.66,
+        "waited_12_plus_h": 153
+      },
+      {
+        "org_code": "RBS",
+        "org_name": "ALDER HEY CHILDREN'S NHS FOUNDATION TRUST",
+        "region": "NHS ENGLAND NORTH WEST",
+        "type1_attendances_incl_booked": 7773,
+        "within_4h_percent_type1": 80.17,
+        "waited_12_plus_h": 0
+      },
+      {
+        "org_code": "RRV",
+        "org_name": "UNIVERSITY COLLEGE LONDON HOSPITALS NHS FOUNDATION TRUST",
+        "region": "NHS ENGLAND LONDON",
+        "type1_attendances_incl_booked": 15388,
+        "within_4h_percent_type1": 78.7,
+        "waited_12_plus_h": 194
+      },
+      {
+        "org_code": "RKE",
+        "org_name": "WHITTINGTON HEALTH NHS TRUST",
+        "region": "NHS ENGLAND LONDON",
+        "type1_attendances_incl_booked": 10394,
+        "within_4h_percent_type1": 78.16,
+        "waited_12_plus_h": 380
+      }
+    ],
+    "liverpool_providers": [
+      {
+        "org_code": "RBQ",
+        "org_name": "LIVERPOOL HEART AND CHEST HOSPITAL NHS FOUNDATION TRUST",
+        "attendances_all_types_incl_booked": 0,
+        "within_4h_percent_all_types": null,
+        "waited_12_plus_h": 0
+      },
+      {
+        "org_code": "REM",
+        "org_name": "LIVERPOOL UNIVERSITY HOSPITALS NHS FOUNDATION TRUST",
+        "attendances_all_types_incl_booked": 28343,
+        "within_4h_percent_all_types": 66.04,
+        "waited_12_plus_h": 1270
+      },
+      {
+        "org_code": "REP",
+        "org_name": "LIVERPOOL WOMEN'S NHS FOUNDATION TRUST",
+        "attendances_all_types_incl_booked": 1659,
+        "within_4h_percent_all_types": 88.79,
+        "waited_12_plus_h": 0
+      }
+    ],
+    "providers_with_zero_attendances": 9
+  },
+  "monthly_series": [
+    {
+      "month": "2024-04",
+      "providers": 197,
+      "attendances_all_types_incl_booked": 2240668,
+      "over_4h_all_types_incl_booked": 571685,
+      "within_4h_percent_all_types": 74.49,
+      "attendances_type1_incl_booked": 1372028,
+      "within_4h_percent_type1": 60.43,
+      "waited_4_to_12h_from_decision_to_admit": 92266,
+      "waited_12_plus_h_from_decision_to_admit": 42078,
+      "emergency_admissions_total": 544113,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/11/Monthly-AE-April-2024-revised.csv"
+    },
+    {
+      "month": "2024-05",
+      "providers": 197,
+      "attendances_all_types_incl_booked": 2416292,
+      "over_4h_all_types_incl_booked": 629185,
+      "within_4h_percent_all_types": 73.96,
+      "attendances_type1_incl_booked": 1472721,
+      "within_4h_percent_type1": 59.68,
+      "waited_4_to_12h_from_decision_to_admit": 96215,
+      "waited_12_plus_h_from_decision_to_admit": 42555,
+      "emergency_admissions_total": 564693,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/06/Monthly-AE-May-2024.csv"
+    },
+    {
+      "month": "2024-06",
+      "providers": 197,
+      "attendances_all_types_incl_booked": 2294065,
+      "over_4h_all_types_incl_booked": 582956,
+      "within_4h_percent_all_types": 74.59,
+      "attendances_type1_incl_booked": 1405658,
+      "within_4h_percent_type1": 60.51,
+      "waited_4_to_12h_from_decision_to_admit": 90008,
+      "waited_12_plus_h_from_decision_to_admit": 38106,
+      "emergency_admissions_total": 536884,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/07/Monthly-AE-June-2024.csv"
+    },
+    {
+      "month": "2024-07",
+      "providers": 198,
+      "attendances_all_types_incl_booked": 2324832,
+      "over_4h_all_types_incl_booked": 576161,
+      "within_4h_percent_all_types": 75.22,
+      "attendances_type1_incl_booked": 1425569,
+      "within_4h_percent_type1": 61.36,
+      "waited_4_to_12h_from_decision_to_admit": 92524,
+      "waited_12_plus_h_from_decision_to_admit": 36806,
+      "emergency_admissions_total": 552468,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/11/Monthly-AE-July-2024-revised.csv"
+    },
+    {
+      "month": "2024-08",
+      "providers": 198,
+      "attendances_all_types_incl_booked": 2160791,
+      "over_4h_all_types_incl_booked": 511384,
+      "within_4h_percent_all_types": 76.33,
+      "attendances_type1_incl_booked": 1320157,
+      "within_4h_percent_type1": 62.54,
+      "waited_4_to_12h_from_decision_to_admit": 87995,
+      "waited_12_plus_h_from_decision_to_admit": 28494,
+      "emergency_admissions_total": 525633,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/09/Monthly-AE-August-2024.csv"
+    },
+    {
+      "month": "2024-09",
+      "providers": 197,
+      "attendances_all_types_incl_booked": 2214217,
+      "over_4h_all_types_incl_booked": 570888,
+      "within_4h_percent_all_types": 74.22,
+      "attendances_type1_incl_booked": 1364482,
+      "within_4h_percent_type1": 59.8,
+      "waited_4_to_12h_from_decision_to_admit": 91752,
+      "waited_12_plus_h_from_decision_to_admit": 38880,
+      "emergency_admissions_total": 530824,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2024/10/Monthly-AE-September-2024.csv"
+    },
+    {
+      "month": "2024-10",
+      "providers": 198,
+      "attendances_all_types_incl_booked": 2360536,
+      "over_4h_all_types_incl_booked": 635342,
+      "within_4h_percent_all_types": 73.08,
+      "attendances_type1_incl_booked": 1453242,
+      "within_4h_percent_type1": 58.09,
+      "waited_4_to_12h_from_decision_to_admit": 99172,
+      "waited_12_plus_h_from_decision_to_admit": 49616,
+      "emergency_admissions_total": 567448,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/05/Monthly-AE-October-2024-revised.csv"
+    },
+    {
+      "month": "2024-11",
+      "providers": 198,
+      "attendances_all_types_incl_booked": 2314998,
+      "over_4h_all_types_incl_booked": 643996,
+      "within_4h_percent_all_types": 72.18,
+      "attendances_type1_incl_booked": 1428050,
+      "within_4h_percent_type1": 56.98,
+      "waited_4_to_12h_from_decision_to_admit": 94991,
+      "waited_12_plus_h_from_decision_to_admit": 45791,
+      "emergency_admissions_total": 552161,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/05/Monthly-AE-November-2024-revised.csv"
+    },
+    {
+      "month": "2024-12",
+      "providers": 198,
+      "attendances_all_types_incl_booked": 2345934,
+      "over_4h_all_types_incl_booked": 677473,
+      "within_4h_percent_all_types": 71.12,
+      "attendances_type1_incl_booked": 1440311,
+      "within_4h_percent_type1": 55.33,
+      "waited_4_to_12h_from_decision_to_admit": 100482,
+      "waited_12_plus_h_from_decision_to_admit": 54207,
+      "emergency_admissions_total": 552592,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/01/Monthly-AE-December-2024.csv"
+    },
+    {
+      "month": "2025-01",
+      "providers": 198,
+      "attendances_all_types_incl_booked": 2218130,
+      "over_4h_all_types_incl_booked": 598746,
+      "within_4h_percent_all_types": 73.01,
+      "attendances_type1_incl_booked": 1359026,
+      "within_4h_percent_type1": 57.72,
+      "waited_4_to_12h_from_decision_to_admit": 98053,
+      "waited_12_plus_h_from_decision_to_admit": 61529,
+      "emergency_admissions_total": 548775,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/02/Monthly-AE-January-2025.csv"
+    },
+    {
+      "month": "2025-02",
+      "providers": 198,
+      "attendances_all_types_incl_booked": 2088071,
+      "over_4h_all_types_incl_booked": 554146,
+      "within_4h_percent_all_types": 73.46,
+      "attendances_type1_incl_booked": 1271336,
+      "within_4h_percent_type1": 58.35,
+      "waited_4_to_12h_from_decision_to_admit": 83614,
+      "waited_12_plus_h_from_decision_to_admit": 47623,
+      "emergency_admissions_total": 496095,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/05/Monthly-AE-February-2025-revised.csv"
+    },
+    {
+      "month": "2025-03",
+      "providers": 198,
+      "attendances_all_types_incl_booked": 2389064,
+      "over_4h_all_types_incl_booked": 597748,
+      "within_4h_percent_all_types": 74.98,
+      "attendances_type1_incl_booked": 1450686,
+      "within_4h_percent_type1": 60.92,
+      "waited_4_to_12h_from_decision_to_admit": 87191,
+      "waited_12_plus_h_from_decision_to_admit": 46766,
+      "emergency_admissions_total": 551129,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/04/Monthly-AE-March-2025.csv"
+    },
+    {
+      "month": "2025-04",
+      "providers": 198,
+      "attendances_all_types_incl_booked": 2297421,
+      "over_4h_all_types_incl_booked": 579322,
+      "within_4h_percent_all_types": 74.78,
+      "attendances_type1_incl_booked": 1388613,
+      "within_4h_percent_type1": 60.22,
+      "waited_4_to_12h_from_decision_to_admit": 87208,
+      "waited_12_plus_h_from_decision_to_admit": 44648,
+      "emergency_admissions_total": 528230,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/11/April-2025-CSV-revised.csv"
+    },
+    {
+      "month": "2025-05",
+      "providers": 200,
+      "attendances_all_types_incl_booked": 2397529,
+      "over_4h_all_types_incl_booked": 589735,
+      "within_4h_percent_all_types": 75.4,
+      "attendances_type1_incl_booked": 1453480,
+      "within_4h_percent_type1": 61.21,
+      "waited_4_to_12h_from_decision_to_admit": 87144,
+      "waited_12_plus_h_from_decision_to_admit": 42891,
+      "emergency_admissions_total": 545128,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/11/May-2025-CSV-revised.csv"
+    },
+    {
+      "month": "2025-06",
+      "providers": 201,
+      "attendances_all_types_incl_booked": 2351581,
+      "over_4h_all_types_incl_booked": 574809,
+      "within_4h_percent_all_types": 75.56,
+      "attendances_type1_incl_booked": 1428563,
+      "within_4h_percent_type1": 61.72,
+      "waited_4_to_12h_from_decision_to_admit": 79488,
+      "waited_12_plus_h_from_decision_to_admit": 38683,
+      "emergency_admissions_total": 535941,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/11/June-2025-CSV-revised.csv"
+    },
+    {
+      "month": "2025-07",
+      "providers": 201,
+      "attendances_all_types_incl_booked": 2408866,
+      "over_4h_all_types_incl_booked": 568304,
+      "within_4h_percent_all_types": 76.41,
+      "attendances_type1_incl_booked": 1469050,
+      "within_4h_percent_type1": 63.09,
+      "waited_4_to_12h_from_decision_to_admit": 80075,
+      "waited_12_plus_h_from_decision_to_admit": 35467,
+      "emergency_admissions_total": 559392,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/11/July-2025-CSV-revised.csv"
+    },
+    {
+      "month": "2025-08",
+      "providers": 201,
+      "attendances_all_types_incl_booked": 2266937,
+      "over_4h_all_types_incl_booked": 546871,
+      "within_4h_percent_all_types": 75.88,
+      "attendances_type1_incl_booked": 1383870,
+      "within_4h_percent_type1": 62.02,
+      "waited_4_to_12h_from_decision_to_admit": 79917,
+      "waited_12_plus_h_from_decision_to_admit": 35909,
+      "emergency_admissions_total": 526399,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/11/August-2025-CSV-revised.csv"
+    },
+    {
+      "month": "2025-09",
+      "providers": 201,
+      "attendances_all_types_incl_booked": 2310222,
+      "over_4h_all_types_incl_booked": 576391,
+      "within_4h_percent_all_types": 75.05,
+      "attendances_type1_incl_booked": 1417440,
+      "within_4h_percent_type1": 61.08,
+      "waited_4_to_12h_from_decision_to_admit": 84239,
+      "waited_12_plus_h_from_decision_to_admit": 44765,
+      "emergency_admissions_total": 535580,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2025/11/September-2025-CSV-revised.csv"
+    },
+    {
+      "month": "2025-10",
+      "providers": 197,
+      "attendances_all_types_incl_booked": 2401266,
+      "over_4h_all_types_incl_booked": 619874,
+      "within_4h_percent_all_types": 74.19,
+      "attendances_type1_incl_booked": 1481222,
+      "within_4h_percent_type1": 60.13,
+      "waited_4_to_12h_from_decision_to_admit": 88420,
+      "waited_12_plus_h_from_decision_to_admit": 54326,
+      "emergency_admissions_total": 553499,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/05/Monthly-AE-October-2025-revised-fly02sk.csv"
+    },
+    {
+      "month": "2025-11",
+      "providers": 197,
+      "attendances_all_types_incl_booked": 2347046,
+      "over_4h_all_types_incl_booked": 605140,
+      "within_4h_percent_all_types": 74.22,
+      "attendances_type1_incl_booked": 1450144,
+      "within_4h_percent_type1": 60.35,
+      "waited_4_to_12h_from_decision_to_admit": 83151,
+      "waited_12_plus_h_from_decision_to_admit": 50648,
+      "emergency_admissions_total": 531747,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/05/Monthly-AE-Nov-25-CSV-revised.csv"
+    },
+    {
+      "month": "2025-12",
+      "providers": 197,
+      "attendances_all_types_incl_booked": 2326139,
+      "over_4h_all_types_incl_booked": 608475,
+      "within_4h_percent_all_types": 73.84,
+      "attendances_type1_incl_booked": 1438207,
+      "within_4h_percent_type1": 59.62,
+      "waited_4_to_12h_from_decision_to_admit": 86988,
+      "waited_12_plus_h_from_decision_to_admit": 50789,
+      "emergency_admissions_total": 542188,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/05/Monthly-AE-December-2025-revised-g9Hy6.csv"
+    },
+    {
+      "month": "2026-01",
+      "providers": 197,
+      "attendances_all_types_incl_booked": 2319296,
+      "over_4h_all_types_incl_booked": 638938,
+      "within_4h_percent_all_types": 72.45,
+      "attendances_type1_incl_booked": 1434757,
+      "within_4h_percent_type1": 57.32,
+      "waited_4_to_12h_from_decision_to_admit": 89624,
+      "waited_12_plus_h_from_decision_to_admit": 71517,
+      "emergency_admissions_total": 546136,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/05/Monthly-AE-January-2026-revised-3dker.csv"
+    },
+    {
+      "month": "2026-02",
+      "providers": 197,
+      "attendances_all_types_incl_booked": 2117450,
+      "over_4h_all_types_incl_booked": 549366,
+      "within_4h_percent_all_types": 74.06,
+      "attendances_type1_incl_booked": 1298005,
+      "within_4h_percent_type1": 59.38,
+      "waited_4_to_12h_from_decision_to_admit": 77589,
+      "waited_12_plus_h_from_decision_to_admit": 54649,
+      "emergency_admissions_total": 493015,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/03/February-2026-CSV-Dl8t54.csv"
+    },
+    {
+      "month": "2026-03",
+      "providers": 199,
+      "attendances_all_types_incl_booked": 2432272,
+      "over_4h_all_types_incl_booked": 556711,
+      "within_4h_percent_all_types": 77.11,
+      "attendances_type1_incl_booked": 1478144,
+      "within_4h_percent_type1": 64.09,
+      "waited_4_to_12h_from_decision_to_admit": 77205,
+      "waited_12_plus_h_from_decision_to_admit": 46665,
+      "emergency_admissions_total": 553892,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/05/Monthly-AE-March-2026-revised-flkg42.csv"
+    },
+    {
+      "month": "2026-04",
+      "providers": 190,
+      "attendances_all_types_incl_booked": 2347985,
+      "over_4h_all_types_incl_booked": 541557,
+      "within_4h_percent_all_types": 76.94,
+      "attendances_type1_incl_booked": 1431631,
+      "within_4h_percent_type1": 63.85,
+      "waited_4_to_12h_from_decision_to_admit": 74866,
+      "waited_12_plus_h_from_decision_to_admit": 47750,
+      "emergency_admissions_total": 525660,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/April-2026-Revised-12.11.26-CSV-28KB-aW27FD.csv"
+    },
+    {
+      "month": "2026-05",
+      "providers": 192,
+      "attendances_all_types_incl_booked": 2458384,
+      "over_4h_all_types_incl_booked": 597286,
+      "within_4h_percent_all_types": 75.7,
+      "attendances_type1_incl_booked": 1492804,
+      "within_4h_percent_type1": 61.86,
+      "waited_4_to_12h_from_decision_to_admit": 78378,
+      "waited_12_plus_h_from_decision_to_admit": 50212,
+      "emergency_admissions_total": 533280,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/May-2026-Revised-12.11.26-CSV-28KB-Ea65dF.csv"
+    },
+    {
+      "month": "2026-06",
+      "providers": 192,
+      "attendances_all_types_incl_booked": 2438023,
+      "over_4h_all_types_incl_booked": 608785,
+      "within_4h_percent_all_types": 75.03,
+      "attendances_type1_incl_booked": 1486993,
+      "within_4h_percent_type1": 61.21,
+      "waited_4_to_12h_from_decision_to_admit": 77353,
+      "waited_12_plus_h_from_decision_to_admit": 49466,
+      "emergency_admissions_total": 534753,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/June-2026-Revised-12.11.26-CSV-28KB-Re79AS.csv"
+    },
+    {
+      "month": "2026-07",
+      "providers": 191,
+      "attendances_all_types_incl_booked": 2487218,
+      "over_4h_all_types_incl_booked": 612514,
+      "within_4h_percent_all_types": 75.37,
+      "attendances_type1_incl_booked": 1515427,
+      "within_4h_percent_type1": 61.68,
+      "waited_4_to_12h_from_decision_to_admit": 77306,
+      "waited_12_plus_h_from_decision_to_admit": 47438,
+      "emergency_admissions_total": 546932,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/July-2026-Revised-12.11.26-CSV-28KB-ws81YT.csv"
+    },
+    {
+      "month": "2026-08",
+      "providers": 191,
+      "attendances_all_types_incl_booked": 2344278,
+      "over_4h_all_types_incl_booked": 584523,
+      "within_4h_percent_all_types": 75.07,
+      "attendances_type1_incl_booked": 1435923,
+      "within_4h_percent_type1": 61.11,
+      "waited_4_to_12h_from_decision_to_admit": 73915,
+      "waited_12_plus_h_from_decision_to_admit": 44920,
+      "emergency_admissions_total": 517521,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/August-2026-Revised-12.11.26-CSV-28KB-Pq49Sq.csv"
+    },
+    {
+      "month": "2026-09",
+      "providers": 191,
+      "attendances_all_types_incl_booked": 2444743,
+      "over_4h_all_types_incl_booked": 626751,
+      "within_4h_percent_all_types": 74.36,
+      "attendances_type1_incl_booked": 1503149,
+      "within_4h_percent_type1": 60.58,
+      "waited_4_to_12h_from_decision_to_admit": 78617,
+      "waited_12_plus_h_from_decision_to_admit": 50582,
+      "emergency_admissions_total": 536158,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/10/September-2026-CSV-Re72Eh.csv"
+    },
+    {
+      "month": "2026-10",
+      "providers": 191,
+      "attendances_all_types_incl_booked": 2500999,
+      "over_4h_all_types_incl_booked": 651134,
+      "within_4h_percent_all_types": 73.97,
+      "attendances_type1_incl_booked": 1548280,
+      "within_4h_percent_type1": 60.15,
+      "waited_4_to_12h_from_decision_to_admit": 85068,
+      "waited_12_plus_h_from_decision_to_admit": 57840,
+      "emergency_admissions_total": 556247,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/11/October-2026-CSV-WD35qg.csv"
+    },
+    {
+      "month": "2026-11",
+      "providers": 191,
+      "attendances_all_types_incl_booked": 2470936,
+      "over_4h_all_types_incl_booked": 667153,
+      "within_4h_percent_all_types": 73.0,
+      "attendances_type1_incl_booked": 1540536,
+      "within_4h_percent_type1": 59.07,
+      "waited_4_to_12h_from_decision_to_admit": 82064,
+      "waited_12_plus_h_from_decision_to_admit": 62535,
+      "emergency_admissions_total": 545583,
+      "source_url": "https://www.england.nhs.uk/statistics/wp-content/uploads/sites/2/2026/12/November-2026-CSV-Y76asW.csv"
+    }
+  ],
+  "forecast_evaluation": {
+    "attendances": {
+      "held_out_months": [
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "training_months_before_first_held_out": 26,
+      "method": "rolling one-step-ahead, refit each held-out month",
+      "metrics_by_method": {
+        "naive_last_month": {
+          "mae": 66546.67,
+          "rmse": 78981.33,
+          "mape_percent": 2.75,
+          "worst_month_by_absolute_error": {
+            "month": "2026-08",
+            "actual": 2344278.0,
+            "predicted": 2487218.0,
+            "error": 142940.0
+          },
+          "held_out_errors": [
+            {
+              "month": "2026-06",
+              "actual": 2438023.0,
+              "predicted": 2458384.0,
+              "error": 20361.0
+            },
+            {
+              "month": "2026-07",
+              "actual": 2487218.0,
+              "predicted": 2438023.0,
+              "error": -49195.0
+            },
+            {
+              "month": "2026-08",
+              "actual": 2344278.0,
+              "predicted": 2487218.0,
+              "error": 142940.0
+            },
+            {
+              "month": "2026-09",
+              "actual": 2444743.0,
+              "predicted": 2344278.0,
+              "error": -100465.0
+            },
+            {
+              "month": "2026-10",
+              "actual": 2500999.0,
+              "predicted": 2444743.0,
+              "error": -56256.0
+            },
+            {
+              "month": "2026-11",
+              "actual": 2470936.0,
+              "predicted": 2500999.0,
+              "error": 30063.0
+            }
+          ]
+        },
+        "seasonal_naive_same_month_last_year": {
+          "mae": 100046.5,
+          "rmse": 102456.65,
+          "mape_percent": 4.08,
+          "worst_month_by_absolute_error": {
+            "month": "2026-09",
+            "actual": 2444743.0,
+            "predicted": 2310222.0,
+            "error": -134521.0
+          },
+          "held_out_errors": [
+            {
+              "month": "2026-06",
+              "actual": 2438023.0,
+              "predicted": 2351581.0,
+              "error": -86442.0
+            },
+            {
+              "month": "2026-07",
+              "actual": 2487218.0,
+              "predicted": 2408866.0,
+              "error": -78352.0
+            },
+            {
+              "month": "2026-08",
+              "actual": 2344278.0,
+              "predicted": 2266937.0,
+              "error": -77341.0
+            },
+            {
+              "month": "2026-09",
+              "actual": 2444743.0,
+              "predicted": 2310222.0,
+              "error": -134521.0
+            },
+            {
+              "month": "2026-10",
+              "actual": 2500999.0,
+              "predicted": 2401266.0,
+              "error": -99733.0
+            },
+            {
+              "month": "2026-11",
+              "actual": 2470936.0,
+              "predicted": 2347046.0,
+              "error": -123890.0
+            }
+          ]
+        },
+        "trailing_12_month_mean": {
+          "mae": 91737.34,
+          "rmse": 100760.61,
+          "mape_percent": 3.71,
+          "worst_month_by_absolute_error": {
+            "month": "2026-07",
+            "actual": 2487218.0,
+            "predicted": 2347823.83,
+            "error": -139394.17
+          },
+          "held_out_errors": [
+            {
+              "month": "2026-06",
+              "actual": 2438023.0,
+              "predicted": 2340620.33,
+              "error": -97402.67
+            },
+            {
+              "month": "2026-07",
+              "actual": 2487218.0,
+              "predicted": 2347823.83,
+              "error": -139394.17
+            },
+            {
+              "month": "2026-08",
+              "actual": 2344278.0,
+              "predicted": 2354353.17,
+              "error": 10075.17
+            },
+            {
+              "month": "2026-09",
+              "actual": 2444743.0,
+              "predicted": 2360798.25,
+              "error": -83944.75
+            },
+            {
+              "month": "2026-10",
+              "actual": 2500999.0,
+              "predicted": 2372008.33,
+              "error": -128990.67
+            },
+            {
+              "month": "2026-11",
+              "actual": 2470936.0,
+              "predicted": 2380319.42,
+              "error": -90616.58
+            }
+          ]
+        },
+        "trend_seasonal_ols": {
+          "mae": 47699.21,
+          "rmse": 52523.01,
+          "mape_percent": 1.95,
+          "worst_month_by_absolute_error": {
+            "month": "2026-09",
+            "actual": 2444743.0,
+            "predicted": 2351176.22,
+            "error": -93566.78
+          },
+          "held_out_errors": [
+            {
+              "month": "2026-06",
+              "actual": 2438023.0,
+              "predicted": 2395260.92,
+              "error": -42762.08
+            },
+            {
+              "month": "2026-07",
+              "actual": 2487218.0,
+              "predicted": 2445395.79,
+              "error": -41822.21
+            },
+            {
+              "month": "2026-08",
+              "actual": 2344278.0,
+              "predicted": 2297638.56,
+              "error": -46639.44
+            },
+            {
+              "month": "2026-09",
+              "actual": 2444743.0,
+              "predicted": 2351176.22,
+              "error": -93566.78
+            },
+            {
+              "month": "2026-10",
+              "actual": 2500999.0,
+              "predicted": 2479214.4,
+              "error": -21784.6
+            },
+            {
+              "month": "2026-11",
+              "actual": 2470936.0,
+              "predicted": 2431315.82,
+              "error": -39620.18
+            }
+          ]
+        }
+      },
+      "lowest_mae_method": "trend_seasonal_ols"
+    },
+    "within_4h_percent": {
+      "held_out_months": [
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "training_months_before_first_held_out": 26,
+      "method": "rolling one-step-ahead, refit each held-out month",
+      "metrics_by_method": {
+        "naive_last_month": {
+          "mae": 0.56,
+          "rmse": 0.61,
+          "mape_percent": 0.76,
+          "worst_month_by_absolute_error": {
+            "month": "2026-11",
+            "actual": 73.0,
+            "predicted": 73.97,
+            "error": 0.97
+          },
+          "held_out_errors": [
+            {
+              "month": "2026-06",
+              "actual": 75.03,
+              "predicted": 75.7,
+              "error": 0.67
+            },
+            {
+              "month": "2026-07",
+              "actual": 75.37,
+              "predicted": 75.03,
+              "error": -0.34
+            },
+            {
+              "month": "2026-08",
+              "actual": 75.07,
+              "predicted": 75.37,
+              "error": 0.3
+            },
+            {
+              "month": "2026-09",
+              "actual": 74.36,
+              "predicted": 75.07,
+              "error": 0.71
+            },
+            {
+              "month": "2026-10",
+              "actual": 73.97,
+              "predicted": 74.36,
+              "error": 0.39
+            },
+            {
+              "month": "2026-11",
+              "actual": 73.0,
+              "predicted": 73.97,
+              "error": 0.97
+            }
+          ]
+        },
+        "seasonal_naive_same_month_last_year": {
+          "mae": 0.75,
+          "rmse": 0.82,
+          "mape_percent": 1.01,
+          "worst_month_by_absolute_error": {
+            "month": "2026-11",
+            "actual": 73.0,
+            "predicted": 74.22,
+            "error": 1.22
+          },
+          "held_out_errors": [
+            {
+              "month": "2026-06",
+              "actual": 75.03,
+              "predicted": 75.56,
+              "error": 0.53
+            },
+            {
+              "month": "2026-07",
+              "actual": 75.37,
+              "predicted": 76.41,
+              "error": 1.04
+            },
+            {
+              "month": "2026-08",
+              "actual": 75.07,
+              "predicted": 75.88,
+              "error": 0.81
+            },
+            {
+              "month": "2026-09",
+              "actual": 74.36,
+              "predicted": 75.05,
+              "error": 0.69
+            },
+            {
+              "month": "2026-10",
+              "actual": 73.97,
+              "predicted": 74.19,
+              "error": 0.22
+            },
+            {
+              "month": "2026-11",
+              "actual": 73.0,
+              "predicted": 74.22,
+              "error": 1.22
+            }
+          ]
+        },
+        "trailing_12_month_mean": {
+          "mae": 0.63,
+          "rmse": 0.88,
+          "mape_percent": 0.85,
+          "worst_month_by_absolute_error": {
+            "month": "2026-11",
+            "actual": 73.0,
+            "predicted": 74.84,
+            "error": 1.84
+          },
+          "held_out_errors": [
+            {
+              "month": "2026-06",
+              "actual": 75.03,
+              "predicted": 75.12,
+              "error": 0.09
+            },
+            {
+              "month": "2026-07",
+              "actual": 75.37,
+              "predicted": 75.07,
+              "error": -0.3
+            },
+            {
+              "month": "2026-08",
+              "actual": 75.07,
+              "predicted": 74.99,
+              "error": -0.08
+            },
+            {
+              "month": "2026-09",
+              "actual": 74.36,
+              "predicted": 74.92,
+              "error": 0.56
+            },
+            {
+              "month": "2026-10",
+              "actual": 73.97,
+              "predicted": 74.86,
+              "error": 0.89
+            },
+            {
+              "month": "2026-11",
+              "actual": 73.0,
+              "predicted": 74.84,
+              "error": 1.84
+            }
+          ]
+        },
+        "trend_seasonal_ols": {
+          "mae": 1.35,
+          "rmse": 1.47,
+          "mape_percent": 1.8,
+          "worst_month_by_absolute_error": {
+            "month": "2026-08",
+            "actual": 75.07,
+            "predicted": 77.23,
+            "error": 2.16
+          },
+          "held_out_errors": [
+            {
+              "month": "2026-06",
+              "actual": 75.03,
+              "predicted": 76.65,
+              "error": 1.62
+            },
+            {
+              "month": "2026-07",
+              "actual": 75.37,
+              "predicted": 77.16,
+              "error": 1.79
+            },
+            {
+              "month": "2026-08",
+              "actual": 75.07,
+              "predicted": 77.23,
+              "error": 2.16
+            },
+            {
+              "month": "2026-09",
+              "actual": 74.36,
+              "predicted": 75.52,
+              "error": 1.16
+            },
+            {
+              "month": "2026-10",
+              "actual": 73.97,
+              "predicted": 74.4,
+              "error": 0.43
+            },
+            {
+              "month": "2026-11",
+              "actual": 73.0,
+              "predicted": 73.93,
+              "error": 0.93
+            }
+          ]
+        }
+      },
+      "lowest_mae_method": "naive_last_month"
+    },
+    "baselines": "naive last month, seasonal naive same month last year, and trailing 12 month mean are reported beside the trend-seasonal OLS model on identical held-out months."
+  },
+  "next_month_forecast": {
+    "attendances": {
+      "forecast_month": "2026-12",
+      "status": "forecast, not observed data",
+      "predictions_by_method": {
+        "naive_last_month": 2470936.0,
+        "seasonal_naive_same_month_last_year": 2326139.0,
+        "trailing_12_month_mean": 2390643.58,
+        "trend_seasonal_ols": 2439632.0
+      }
+    },
+    "within_4h_percent": {
+      "forecast_month": "2026-12",
+      "status": "forecast, not observed data",
+      "predictions_by_method": {
+        "naive_last_month": 73.0,
+        "seasonal_naive_same_month_last_year": 73.84,
+        "trailing_12_month_mean": 74.74,
+        "trend_seasonal_ols": 73.13
+      }
+    }
+  },
+  "error_analysis": {
+    "reconciliation_months_exact": 32,
+    "reconciliation_months_total": 32,
+    "data_quality": {
+      "months": 32,
+      "provider_count_min": 190,
+      "provider_count_max": 201,
+      "org_codes_only_in_first_month": [
+        "8J094",
+        "AXG",
+        "NL7",
+        "NQT51",
+        "NQTE4",
+        "NR3",
+        "NTP11",
+        "NTPAD",
+        "RAP",
+        "RVJ",
+        "RY2",
+        "Y00751",
+        "Y02147",
+        "Y02615",
+        "Y03007",
+        "Y03218",
+        "Y07709"
+      ],
+      "org_codes_only_in_latest_month": [
+        "AQM01",
+        "DJV01",
+        "G3P9C",
+        "NNF16",
+        "NNJ10",
+        "NNJ11",
+        "NQT1I",
+        "NVE43",
+        "O1Z4D",
+        "RAT",
+        "S3B7B"
+      ],
+      "provider_month_type_cells_where_over_4h_exceeds_attendances": 0,
+      "files_with_extra_columns": {
+        "2024-09": [
+          "",
+          "a"
+        ]
+      },
+      "reconciliation": [
+        {
+          "month": "2024-04",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2024-05",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2024-06",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2024-07",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2024-08",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2024-09",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2024-10",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2024-11",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2024-12",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2025-01",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2025-02",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2025-03",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2025-04",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2025-05",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2025-06",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2025-07",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2025-08",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2025-09",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2025-10",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2025-11",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2025-12",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2026-01",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2026-02",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2026-03",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2026-04",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2026-05",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2026-06",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2026-07",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2026-08",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2026-09",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2026-10",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        },
+        {
+          "month": "2026-11",
+          "columns_checked": 18,
+          "columns_with_nonzero_difference": {},
+          "max_absolute_difference": 0
+        }
+      ]
+    },
+    "forecast_worst_errors": {
+      "attendances_trend_seasonal_ols": {
+        "month": "2026-09",
+        "actual": 2444743.0,
+        "predicted": 2351176.22,
+        "error": -93566.78
+      },
+      "within_4h_percent_trend_seasonal_ols": {
+        "month": "2026-08",
+        "actual": 75.07,
+        "predicted": 77.23,
+        "error": 2.16
+      }
+    },
+    "limitations": [
+      "Monthly aggregates cannot show daily or hourly pressure, case mix, or why a provider changed.",
+      "Provider counts change over time as organisations merge, open or stop reporting, so provider level comparisons across the full series need care.",
+      "The trend-seasonal model uses calendar month and time only. It has no weather, illness, staffing or bed capacity inputs and must not be read as an operational forecast for any single provider.",
+      "Held-out evaluation covers the final 6 months only, so method rankings can change as new months publish.",
+      "England only. Scotland, Wales and Northern Ireland publish separate statistics."
+    ]
+  }
+}

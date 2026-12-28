@@ -1,38 +1,12 @@
-# Environment & secrets
-.env
-*.env
-!.env.example
-
-# Python & Virtual Environments
-.venv/
-venv/
-env/
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.egg-info/
-dist/
-build/
+.venv/
+venv/
 
-# Testing & Linting caches
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-.coverage
-htmlcov/
-
-# dbt artifacts & logs
-dbt_ae_watch/target/
-dbt_ae_watch/dbt_packages/
-dbt_ae_watch/logs/
-
-# Data caches & local dead-letter exports
-data/*
-!data/regulatory_docs/
-!data/regulatory_docs/**
-*.parquet
-*.duckdb
-mlruns/
+# Local environment files
+.env
+*.env
 
 # OS artifacts
 .DS_Store
